@@ -40,6 +40,12 @@ function fillRect(x: number, y: number, w: number, h: number, c: RGB): void {
 function hLine(x0: number, x1: number, y: number, t: number, c: RGB): void {
   fillRect(x0, y, x1 - x0, t, c);
 }
+// A double rule: two thin parallel lines, used under the masthead to give
+// the front page its classic newspaper separation.
+function drawDoubleRule(x0: number, x1: number, y: number, c: RGB): void {
+  hLine(x0, x1, y, 2, c);
+  hLine(x0, x1, y + 5, 2, c);
+}
 function vLine(x: number, y0: number, y1: number, t: number, c: RGB): void {
   fillRect(x, y0, t, y1 - y0, c);
 }
@@ -329,7 +335,7 @@ drawTextCentered(512, 38, "THE WORLD IN ONE DAY", 6, INK);
 hLine(60, 964, 92, 3, INK);
 drawTextCentered(512, 106, "FRIDAY 27 NOVEMBER 2026", 4, RED);
 drawTextCentered(512, 146, "FRIDAY EDITION - FREE - WORLD NEWS IN ONE PAGE", 2, GREY);
-hLine(60, 964, 170, 3, INK);
+drawDoubleRule(60, 964, 168, INK);
 
 // Grid: 2 cols x 3 rows, cells 468 wide, 250 tall
 const GRID_TOP = 182;
